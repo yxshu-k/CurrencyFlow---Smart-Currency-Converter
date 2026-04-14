@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyFlow - Smart Currency Converter</title>
+    <link href="style.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-exchange-alt"></i>
+                <span>CurrencyFlow</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1>Real-Time Currency Converter</h1>
+                <p>Convert currencies instantly with live exchange rates</p>
+            </section>
+
+            <!-- Converter Card -->
+            <div class="converter-card">
+                <form id="converterForm" class="converter-form">
+                    <!-- Amount Input -->
+                    <div class="form-group amount-group">
+                        <label for="amountInput">
+                            <span class="label-title">Amount</span>
+                            <span class="label-subtitle">Enter amount to convert</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol" id="fromSymbol">$</span>
+                            <input 
+                                type="number" 
+                                id="amountInput"
+                                value="200" 
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter amount"
+                                class="amount-input"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Currency Selection -->
+                    <div class="currency-selector">
+                        <!-- From Currency -->
+                        <div class="currency-box from-box">
+                            <div class="currency-label">From</div>
+                            <div class="currency-select-wrapper">
+                                <div class="flag-container">
+                                    <img id="fromFlag" src="https://flagsapi.com/US/flat/64.png" alt="USD flag" class="flag-img"/>
+                                </div>
+                                <select name="from" id="fromCurrency" class="currency-select">
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <button type="button" class="swap-btn" id="swapBtn" title="Swap currencies">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+
+                        <!-- To Currency -->
+                        <div class="currency-box to-box">
+                            <div class="currency-label">To</div>
+                            <div class="currency-select-wrapper">
+                                <div class="flag-container">
+                                    <img id="toFlag" src="https://flagsapi.com/IN/flat/64.png" alt="INR flag" class="flag-img"/>
+                                </div>
+                                <select name="to" id="toCurrency" class="currency-select">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Display -->
+                    <div class="result-box">
+                        <div class="result-content" id="resultContent">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading exchange rate...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <button type="submit" class="convert-btn">
+                        <span class="btn-text">Convert Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Exchange Rate Info -->
+                <div class="rate-info">
+                    <p id="rateInfo" class="rate-text">Fetching exchange rate...</p>
+                    <p class="last-update" id="lastUpdate"></p>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h2>Why Choose CurrencyFlow?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Lightning Fast</h3>
+                        <p>Real-time conversion with millisecond response</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-lock"></i>
+                        <h3>Secure</h3>
+                        <p>Your data is never stored or tracked</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Global Rates</h3>
+                        <p>150+ currencies with live market rates</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Ready</h3>
+                        <p>Works seamlessly on all devices</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 CurrencyFlow. Built with <i class="fas fa-heart"></i> for global traders.</p>
+    </footer>
+
+    <script src="codes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
